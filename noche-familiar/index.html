@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>La gran noche familiar</title>
+<meta name="claude:search" content="Juego de concurso para proyectar en Nochebuena, en español, con tres equipos. Tiene un tablero de respuestas ocultas llamado 100 mexicanos dijeron, con preguntas sobre costumbres mexicanas, un juego de adivinar palabras de espaldas a la pantalla y una cadena por turnos de canciones que llevan una palabra. Incluye marcador, cronómetro, sonidos y una vista de respuestas para el presentador. Fondo rojo nochebuena con piñata y papel picado.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--red:#a50f2d;--deep:#6f0720;--pink:#ff5c93;--gold:#ffcb3d;--white:#fff8ef;--ink:#3b0412}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--white);font:600 17px/1.45 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+h1,h2,.big,button,.n{font-family:"Lilita One",Impact,sans-serif;font-weight:400}
+h1,h2{margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,56px)}
+p{margin:0}
+button{min-height:46px;border:0;border-radius:12px;padding:8px 18px;font-size:clamp(17px,1.5vw,24px);background:var(--white);color:var(--ink);cursor:pointer}
+button.go{background:var(--gold)}button.dim{background:var(--deep);color:var(--white)}
+button:focus-visible{outline:4px solid var(--white);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.picado{flex:none;height:clamp(30px,5vh,56px);background:repeating-linear-gradient(90deg,var(--pink) 0 80px,var(--gold) 80px 160px,var(--white) 160px 240px);
+-webkit-mask:radial-gradient(circle at 20px 40%,#0000 6px,#000 7px) 0 0/40px 100%;mask:radial-gradient(circle at 20px 40%,#0000 6px,#000 7px) 0 0/40px 100%;clip-path:polygon(0 0,100% 0,100% 72%,97.5% 100%,95% 72%,92.5% 100%,90% 72%,87.5% 100%,85% 72%,82.5% 100%,80% 72%,77.5% 100%,75% 72%,72.5% 100%,70% 72%,67.5% 100%,65% 72%,62.5% 100%,60% 72%,57.5% 100%,55% 72%,52.5% 100%,50% 72%,47.5% 100%,45% 72%,42.5% 100%,40% 72%,37.5% 100%,35% 72%,32.5% 100%,30% 72%,27.5% 100%,25% 72%,22.5% 100%,20% 72%,17.5% 100%,15% 72%,12.5% 100%,10% 72%,7.5% 100%,5% 72%,2.5% 100%,0 72%)}
+nav{flex:none;padding:10px 16px 0}
+nav button{min-height:44px;font-size:17px;background:none;color:var(--white);padding:6px 14px}
+nav button[aria-current=true]{background:var(--deep)}
+main{flex:1 0 auto;display:grid;align-items:center;padding:14px max(4vw,16px);width:100%}
+section{width:100%;max-width:1500px;margin:auto}
+</style>
+<div class="picado"></div>
+<nav class="row" id="nav" aria-label="Rondas"></nav>
+<main>
+<style>
+#inicio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw;align-items:center}
+#inicio svg{width:100%;max-height:62vh}
+#inicio h1{font-size:clamp(40px,6.4vw,104px)}
+#inicio p{font-size:clamp(17px,1.7vw,26px);margin:16px 0 22px;max-width:32em}
+#inicio .row{justify-content:flex-start}
+.sw{transform-origin:200px 0;animation:sw 4s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media(max-width:640px){#inicio{grid-template-columns:minmax(0,1fr)}#inicio svg{max-height:30vh;order:-1}}
+</style>
+<section id="inicio">
+<div><h1>La gran noche familiar</h1><p>Tres equipos, tres rondas y un micrófono. El que pierde lava los trastes.</p>
+<div class="row"><button class="go" id="start">Empezar</button><button class="dim" id="full">Pantalla completa</button><button class="dim" id="host">Respuestas para el presentador</button></div></div>
+<svg viewBox="0 0 400 400" role="img" aria-label="Piñata de siete picos"><g class="sw"><path d="M200 0V120" stroke="#ffcb3d" stroke-width="5"/><g id="pin"></g></g></svg>
+</section>
+<style>
+#tablero{text-align:center}.kick{color:var(--gold);font-size:clamp(20px,2vw,34px);line-height:1.2}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,16px);background:var(--deep);padding:clamp(10px,1.5vw,24px);border-radius:24px;margin:16px 0}
+.board button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:clamp(50px,8.6vh,110px);font-size:clamp(18px,2.7vw,44px);line-height:1.05;text-align:left;background:var(--pink);color:var(--ink)}
+.board button.shut{justify-content:center;background:var(--red);color:var(--gold);font-size:clamp(26px,3.6vw,56px)}
+.board .n{color:var(--ink)}
+.status{font-size:clamp(17px,1.6vw,25px);font-weight:800}
+.xs{font-size:clamp(30px,3vw,48px);line-height:1;color:var(--gold);letter-spacing:.15em;min-width:3.2em}
+.pot{font-size:clamp(24px,2.6vw,42px)}
+@media(max-width:560px){.board{grid-template-columns:minmax(0,1fr)}.board button{min-height:50px}}
+</style>
+<section id="tablero" hidden>
+<p class="big kick">100 mexicanos dijeron</p><h2 id="q"></h2>
+<div class="board" id="board"></div>
+<div class="row"><span class="big pot" id="pot"></span><span class="big xs" id="xs"></span><button class="dim" id="strike">Error (X)</button><button class="dim" id="showall">Revelar todo</button><button class="dim" id="nextq">Siguiente pregunta</button></div>
+<p class="status" id="bmsg" style="margin:12px 0 8px" aria-live="polite"></p>
+<div class="row" id="give"></div>
+</section>
+<style>
+.duel{text-align:center;display:grid;gap:clamp(12px,2vh,24px);justify-items:center}
+.card{width:100%;min-height:min(35vh,420px);display:grid;place-items:center;background:var(--white);color:var(--ink);border-radius:28px;padding:20px;font-size:clamp(40px,8.6vw,150px);line-height:1;text-wrap:balance}
+.card.small{font-size:clamp(24px,3.4vw,54px);line-height:1.15}
+.card.end{background:var(--pink)}
+.clock{font-size:clamp(44px,6vw,96px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+button.on{background:var(--gold)}
+.chip{border-radius:12px;padding:9px 18px;background:var(--deep);font-size:clamp(17px,1.7vw,28px)}.chip.on{background:var(--gold);color:var(--ink)}.chip.out{text-decoration:line-through;opacity:.55}
+</style>
+<section id="silla" class="duel" hidden>
+<h2>La silla: de espaldas a la pantalla</h2>
+<div class="row" id="turn"></div>
+<div class="big card small" id="word" aria-live="polite"></div>
+<div class="row"><span class="big clock" id="c1">60</span><button class="go" id="s1">Empezar 60 segundos</button><button class="go" id="ok" hidden>Acierto +10</button><button class="dim" id="pass" hidden>Paso</button></div>
+</section>
+<section id="canta" class="duel" hidden>
+<h2>Canta una canción que diga…</h2>
+<div class="row" id="chain"></div>
+<div class="big card small" id="sing" aria-live="polite"></div>
+<div class="row"><span class="big clock" id="c2">20</span><button class="go" id="s2">Nueva palabra</button><button class="go" id="yes" hidden>Sí cantó</button><button class="dim" id="no" hidden>No pudo</button></div>
+</section>
+<style>
+#final{text-align:center}
+.pod{display:grid;gap:12px;margin:14px auto;max-width:1100px}
+.pod div{display:flex;justify-content:space-between;gap:12px;padding:7px 22px;border-radius:14px;background:var(--deep);font-size:clamp(22px,2.8vw,44px)}
+.pod .win{background:var(--gold);color:var(--ink);font-size:clamp(30px,4.6vw,76px)}
+.cf{position:fixed;top:-30px;width:14px;height:22px;animation:fall 5s linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
+#presentador{max-width:900px}
+#presentador ol{margin:6px 0 24px;padding-left:1.4em}#presentador h3{margin:0;font-size:20px;color:var(--gold)}
+</style>
+<section id="final" hidden><h2 id="winner"></h2><div class="pod" id="pod"></div>
+<p class="status">Para el brindis: pasen el micrófono. Cada quien le agradece o le desea algo a la persona de su derecha.</p>
+<div class="row" style="margin-top:16px"><button class="dim" id="reset">Borrar puntos y volver a jugar</button></div></section>
+<section id="presentador" hidden><h2>Respuestas del presentador</h2><p style="margin:10px 0 24px">Ábrelas solo en tu celular, no en la pantalla proyectada. Las respuestas y sus puntos son inventados para el juego. Si alguien dice algo equivalente, dáselo por bueno.</p><div id="key"></div><button class="go" id="back">Volver al juego</button></section>
+</main>
+<style>
+footer{flex:none;background:var(--deep);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 1.5vw;padding:8px max(2vw,12px)}
+.team{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 12px;text-align:center}
+.team b{font:400 clamp(16px,1.6vw,28px)/1.15 "Lilita One",Impact,sans-serif}
+.team b{flex:0 0 100%}.team .n{font-size:clamp(28px,3.4vw,56px);line-height:1;color:var(--gold)}
+.team button{min-height:44px;min-width:44px;padding:0;background:var(--red);color:var(--white)}
+</style>
+<footer id="foot"></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const T=['Burritos Sabaneros','Locos Pípila','Los Pixies'];
+const V=[['inicio','Inicio'],['tablero','1. 100 mexicanos dijeron'],['silla','2. La silla'],['canta','3. Canta la palabra'],['final','Final']];
+const Q=[
+['Algo que nunca falta en la cena de Nochebuena',['Bacalao',30],['Pavo o pierna',26],['Ponche',17],['Romeritos',12],['Ensalada de manzana',9],['Un tío que llega tarde',6]],
+['Un regalo que nadie quiere recibir',['Calcetines',34],['Una taza',21],['Ropa interior',17],['Un suéter feo',13],['Jabones o cremas',9],['Un portarretratos',6]],
+['Algo que la gente se roba de una fiesta',['El centro de mesa',36],['Comida para el recalentado',27],['Dulces o bolo',14],['Refresco o botella',11],['Servilletas',7],['Un encendedor',5]],
+['Un propósito de Año Nuevo que se abandona en febrero',['Ir al gimnasio',37],['Hacer dieta',24],['Ahorrar',16],['Aprender inglés',11],['Dejar de fumar',7],['Leer más',5]],
+['Algo que dice una mamá mexicana cuando no encuentras algo',['¿Y si voy y lo encuentro?',38],['Busca bien',23],['Ahí donde lo dejaste',15],['Si fuera perro, te muerde',11],['No busques con la boca',8],['Pregúntale a tu hermano',5]],
+['Una excusa para no lavar los trastes',['Ahorita los lavo',33],['Yo cociné',24],['Me duele la espalda',15],['Los dejé remojando',13],['Ya me voy',9],['Se acabó el jabón',6]],
+['Algo que haces mientras esperas que den las doce',['Comer botana',29],['Platicar o contar chismes',24],['Ver el celular',18],['Bailar o cantar',14],['Dormirte en el sillón',9],['Jugar lotería o cartas',6]],
+['Algo que siempre hay en el refri de la abuelita',['Bote de crema con frijoles',35],['Salsa',20],['Queso',16],['Gelatina',13],['Tortillas',10],['Medicinas',6]]];
+const W=['Metro en hora pico','Neblina','Cabeza olmeca','Paraguas','La Bamba','Danzón','Voladores de Papantla','Pambazo','Mole','Piñata','Reno','Rosca de Reyes','El Grinch','Pastorela','Ponche','Lucha libre','Tamalero','Mariachi','Santa Claus','Recalentado','Nacimiento','Selfie','Karaoke','Muñeco de nieve','Esferas','Abrazo','Tía bailando','Chancla','Boda','Lotería','Uvas de Año Nuevo','Luces enredadas','Pavo','Villancico','Microbús','Aguinaldo','Suéter feo','Reyes Magos','Brindis','Payaso','Zumba','Dentista','Camello','Cohete','Trompo','Telenovela','Perro callejero','Gol','Tacos al pastor','Chismoso','Luna de miel','Globo aerostático','Gimnasio','Temblor','Fotógrafo','Pingüino','Vals','Quinceañera'];
+const C=['Corazón','Noche','Amor','Luna','Campana','Cielo','Bailar','Beso','Ojos','Llorar','Navidad','Mujer','Rey','Agua','Sol','Boca','Camino','Vida','Estrella','Dinero','Fuego','Flor','Mamá','Casa'];
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({v:4,view:'inicio',sc:[0,0,0],b:0,open:[],x:0,pot:0,paid:-1,turn:0,sg:0,w:shuf(W),c:shuf(C)});
+let S=fresh(),mode='',end=0,hits=0,left=0,cur='',lastSec=0,ac,al=[],at=0,turns=0,won=-1;
+const save=()=>{try{localStorage.setItem('noche',JSON.stringify(S))}catch(e){}};
+const beep=(f,d=.15,type='triangle',at=0,vol=.25)=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}};
+const ding=()=>{beep(880);beep(1320,.35,'triangle',.1)},buzz=()=>beep(110,.7,'sawtooth'),fan=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.35,'triangle',i*.13));
+const teams=(id,label,fn,on)=>{$(id).innerHTML=T.map((t,i)=>`<button data-i="${i}" class="${on===i?'on':''}">${label}${t}</button>`).join('');$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>fn(+b.dataset.i))};
+const add=(i,n)=>{S.sc[i]=Math.max(0,S.sc[i]+n);draw()};
+const halt=()=>{mode='';cur='';won=-1};
+function go(v){if(v!==S.view)halt();S.view=v;draw();if(v==='final')fan();scrollTo(0,0)}
+function board(){
+ const q=Q[S.b];$('q').textContent=q[0];
+ $('board').innerHTML=q.slice(1).map((a,i)=>S.open.includes(i)?`<button data-i="${i}"><span>${a[0]}</span><span class="n">${a[1]}</span></button>`:`<button class="shut" data-i="${i}" aria-label="Revelar respuesta ${i+1}">${i+1}</button>`).join('');
+ $('board').querySelectorAll('button').forEach(b=>b.onclick=()=>reveal(+b.dataset.i));
+ $('pot').textContent=S.pot+' puntos';$('xs').textContent='X'.repeat(S.x);
+ $('strike').disabled=S.x>2||S.paid>=0;
+ $('bmsg').textContent=S.paid>=0?`Puntos para ${T[S.paid]}. Revelen lo que falta.`:S.x>2?`¡Robo! Primero responde ${T[(S.b+1)%T.length]} y, si falla, ${T[(S.b+2)%T.length]}. Una sola respuesta cada uno.`:`Empieza el equipo ${T[S.b%T.length]}. Contestan uno por uno, sin soplar. A los tres errores, hay robo.`;
+ teams('give','Dar a ',i=>{if(S.paid>=0||!S.pot)return;S.paid=i;fan();add(i,S.pot)});
+ $('give').querySelectorAll('button').forEach(b=>b.disabled=S.paid>=0||!S.pot);
+}
+function reveal(i){if(i>5||S.open.includes(i))return;S.open.push(i);if(S.paid<0)S.pot+=Q[S.b][i+1][1];ding();draw()}
+function strike(){if(S.x>2||S.paid>=0)return;S.x++;buzz();draw()}
+function chair(){
+ const on=mode==='silla';$('ok').hidden=$('pass').hidden=!on;$('s1').hidden=on;
+ $('word').className='big card'+(on?'':' small')+(mode==='fin1'?' end':'');
+ $('word').textContent=on?cur:mode==='fin1'?`¡Tiempo! ${hits} ${hits===1?'acierto':'aciertos'} para ${T[S.turn]}`:`Una persona de ${T[S.turn]} se sienta de espaldas. Su equipo le describe o le actúa la palabra sin decirla.`;
+ $('c1').textContent=on?left:60;teams('turn','',i=>{if(mode==='silla')return;halt();S.turn=i;draw()},S.turn);
+}
+function nextWord(){if(!S.w.length)S.w=shuf(W);cur=S.w.pop()}
+function song(){
+ const on=mode==='canta'||mode==='fin2';$('sing').className='big card'+(on?'':' small')+(won>=0?' end':'');
+ $('sing').textContent=on?cur:won>=0?`¡${T[won]} se lleva 20 puntos!`:'Los equipos se turnan para cantar una frase con la palabra, sin repetir canción. El que no pueda, sale. El último en pie gana 20 puntos.';
+ $('c2').textContent=mode==='canta'?left:mode==='fin2'?0:20;
+ $('chain').innerHTML=T.map((t,i)=>`<span class="big chip ${on?(i===at?'on':al.includes(i)?'':'out'):i===(won>=0?won:S.sg%T.length)?'on':''}">${on&&i===at?'Canta ':!on&&won<0&&i===S.sg%T.length?'Empieza ':''}${t}</span>`).join('');
+ $('s2').hidden=on;$('yes').hidden=$('no').hidden=!on;
+}
+function sung(good){
+ if(!cur)return;
+ if(good)ding();else{buzz();al=al.filter(i=>i!==at)}
+ if(al.length===1){const w=al[0];halt();won=w;fan();add(w,20);return}
+ do at=(at+1)%T.length;while(!al.includes(at));
+ turns++;begin('canta',turns<3?20:turns<6?15:10);draw();
+}
+function draw(){
+ for(const s of['inicio','tablero','silla','canta','final','presentador'])$(s).hidden=s!==S.view;
+ $('nav').hidden=$('foot').hidden=S.view==='presentador';
+ $('nav').innerHTML=V.map(v=>`<button data-v="${v[0]}" aria-current="${v[0]===S.view}">${v[1]}</button>`).join('');
+ $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+ $('foot').innerHTML=T.map((t,i)=>`<div class="team"><b>${t}</b><button data-i="${i}" data-n="-5" aria-label="Quitar 5 a ${t}">−5</button><span class="n">${S.sc[i]}</span><button data-i="${i}" data-n="5" aria-label="Sumar 5 a ${t}">+5</button></div>`).join('');
+ $('foot').querySelectorAll('button').forEach(b=>b.onclick=()=>add(+b.dataset.i,+b.dataset.n));
+ board();chair();song();
+ const r=T.map((t,i)=>[t,S.sc[i]]).sort((a,b)=>b[1]-a[1]),top=r.filter(x=>x[1]===r[0][1]);
+ $('winner').textContent=!r[0][1]?'Todavía no hay puntos':top.length>1?'¡Empate! Desempaten con una canción':`¡Ganó el equipo ${r[0][0]}!`;
+ $('pod').innerHTML=r.map(x=>`<div class="big ${x[1]&&x[1]===r[0][1]?'win':''}"><span>${x[0]}</span><span>${x[1]}</span></div>`).join('');
+ document.querySelectorAll('.cf').forEach(e=>e.remove());
+ if(S.view==='final'&&r[0][1]&&!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<36;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${i*2.8}%;background:${['#ff5c93','#ffcb3d','#fff8ef'][i%3]};animation-delay:-${Math.random()*5}s`;document.body.append(e)}
+ save();
+}
+const begin=(m,s)=>{mode=m;left=lastSec=s;end=Date.now()+s*1000};
+$('s1').onclick=()=>{hits=0;nextWord();begin('silla',60);ding();draw()};
+const hit=()=>{hits++;nextWord();ding();add(S.turn,10)},pass=()=>{nextWord();beep(300);draw()};
+$('ok').onclick=hit;$('pass').onclick=pass;
+$('s2').onclick=()=>{if(!S.c.length)S.c=shuf(C);cur=S.c.pop();won=-1;al=T.map((t,i)=>i);at=S.sg%T.length;S.sg++;turns=0;begin('canta',20);ding();draw()};
+setInterval(()=>{if(mode!=='silla'&&mode!=='canta')return;left=Math.max(0,Math.ceil((end-Date.now())/1000));
+ if(!left){mode=mode==='silla'?'fin1':'fin2';buzz();draw();return}
+ if(left!==lastSec){lastSec=left;if(left<=5)beep(660,.08);$(mode==='silla'?'c1':'c2').textContent=left}},150);
+$('strike').onclick=strike;
+$('showall').onclick=()=>{S.open=[0,1,2,3,4,5];ding();draw()};
+$('nextq').onclick=()=>{S.b=(S.b+1)%Q.length;Object.assign(S,{open:[],x:0,pot:0,paid:-1});draw()};
+$('yes').onclick=()=>sung(true);$('no').onclick=()=>sung(false);
+$('start').onclick=()=>{fan();go('tablero')};$('host').onclick=()=>go('presentador');$('back').onclick=()=>go('inicio');
+$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch(()=>{})};
+$('reset').onclick=()=>{halt();S=fresh();draw()};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if(S.view==='tablero'){if(/^[1-6]$/.test(e.key))reveal(e.key-1);if(/^x$/i.test(e.key))strike()}else if(mode==='silla'){if(e.key==='ArrowRight')hit();if(e.key==='ArrowDown'){e.preventDefault();pass()}}});
+$('key').innerHTML=Q.map((q,i)=>`<h3>${i+1}. ${q[0]}</h3><ol>${q.slice(1).map(a=>`<li>${a[0]} (${a[1]})</li>`).join('')}</ol>`).join('');
+{let h='';const K=['#ff5c93','#ffcb3d','#fff8ef'],p=(a,r)=>[200+r*Math.cos(a),230+r*Math.sin(a)].map(n=>n.toFixed(1)).join(' ');
+for(let i=0;i<7;i++){const a=i*2*Math.PI/7-Math.PI/2+Math.PI/7;for(let k=0;k<5;k++){const r0=66+k*17,w=.36*(1-k/5)*78/r0,w2=.36*(1-(k+1)/5)*78/(r0+17);h+=`<path d="M${p(a-w,r0)}L${p(a-w2,r0+17)}L${p(a+w2,r0+17)}L${p(a+w,r0)}Z" fill="${K[(i+k)%3]}"/>`}
+const e=p(a,151).split(' ');for(let j=-1;j<2;j++)h+=`<path d="M${e.join(' ')}q${j*8} 14 ${j*12} 34" stroke="${K[(j+1+i)%3]}" stroke-width="4" fill="none"/>`}
+for(let k=0;k<5;k++)h+=`<circle cx="200" cy="230" r="${78-k*15}" fill="${K[k%3]}"/>`;h+='<path d="M200 152a78 78 0 0 1 0 156a96 96 0 0 0 0-156" fill="#6f0720" opacity=".28"/>';$('pin').innerHTML=h}
+const boot=d=>{try{const o=d&&d.sc?d:JSON.parse(localStorage.getItem('noche'));if(o&&o.sc&&o.v===4)S={...fresh(),...o}}catch(e){}draw()};
+window.claude?.hot?.snapshot?.(()=>S);
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+}
+</script></body></html>
