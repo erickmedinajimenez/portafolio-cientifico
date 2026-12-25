@@ -116,18 +116,19 @@ const $=i=>document.getElementById(i);
 const T=['Burritos Sabaneros','Locos Pípila','Los Pixies'];
 const V=[['inicio','Inicio'],['tablero','1. 100 mexicanos dijeron'],['silla','2. La silla'],['canta','3. Canta la palabra'],['final','Final']];
 const Q=[
-['Algo que nunca falta en la cena de Nochebuena',['Bacalao',30],['Pavo o pierna',26],['Ponche',17],['Romeritos',12],['Ensalada de manzana',9],['Un tío que llega tarde',6]],
-['Un regalo que nadie quiere recibir',['Calcetines',34],['Una taza',21],['Ropa interior',17],['Un suéter feo',13],['Jabones o cremas',9],['Un portarretratos',6]],
-['Algo que la gente se roba de una fiesta',['El centro de mesa',36],['Comida para el recalentado',27],['Dulces o bolo',14],['Refresco o botella',11],['Servilletas',7],['Un encendedor',5]],
-['Un propósito de Año Nuevo que se abandona en febrero',['Ir al gimnasio',37],['Hacer dieta',24],['Ahorrar',16],['Aprender inglés',11],['Dejar de fumar',7],['Leer más',5]],
-['Algo que dice una mamá mexicana cuando no encuentras algo',['¿Y si voy y lo encuentro?',38],['Busca bien',23],['Ahí donde lo dejaste',15],['Si fuera perro, te muerde',11],['No busques con la boca',8],['Pregúntale a tu hermano',5]],
-['Una excusa para no lavar los trastes',['Ahorita los lavo',33],['Yo cociné',24],['Me duele la espalda',15],['Los dejé remojando',13],['Ya me voy',9],['Se acabó el jabón',6]],
-['Algo que haces mientras esperas que den las doce',['Comer botana',29],['Platicar o contar chismes',24],['Ver el celular',18],['Bailar o cantar',14],['Dormirte en el sillón',9],['Jugar lotería o cartas',6]],
-['Algo que siempre hay en el refri de la abuelita',['Bote de crema con frijoles',35],['Salsa',20],['Queso',16],['Gelatina',13],['Tortillas',10],['Medicinas',6]]];
+['Algo que la gente hace a escondidas en el trabajo',['Ver el celular',35],['Comer',22],['Dormirse',17],['Chismear',12],['Comprar en línea',8],['Buscar otro trabajo',6]],
+['Algo que siempre pasa en una boda mexicana',['Alguien se emborracha',31],['La víbora de la mar',24],['Lanzan el ramo',17],['Avientan al novio',13],['Alguien llora',9],['Se acaba el hielo',6]],
+['Algo que le pones a casi toda la comida',['Limón',34],['Salsa',29],['Sal',15],['Crema',10],['Queso',7],['Mayonesa',5]],
+['Algo que haces cuando se va la luz',['Prender velas',33],['Usar la lámpara del celular',24],['Asomarse a la calle',18],['Dormirte',12],['Revisar los fusibles',8],['Contar historias de miedo',5]],
+['Algo que una tía siempre pregunta en las reuniones',['¿Ya comiste?',32],['¿Y el novio o la novia?',26],['¿Para cuándo los hijos?',17],['¿En qué trabajas?',12],['¿Ya terminaste la escuela?',8],['¿Te acuerdas de mí?',5]],
+['Un remedio casero que sirve para todo',['Un tecito',32],['VapoRub',28],['Sobarse con alcohol',14],['Miel con limón',12],['Un caldo de pollo',9],['Una limpia con huevo',5]],
+['Algo que la gente guarda y nunca usa',['Bolsas de plástico',34],['Ropa que ya no le queda',23],['Cables viejos',17],['La vajilla elegante',12],['Botes de crema vacíos',9],['La caja del celular',5]],
+['Una canción o género que nunca falta al final de la fiesta',['José José',29],['Mariachi o rancheras',25],['Cumbia',18],['Juan Gabriel',14],['Reguetón',8],['Rock en español',6]],
+['Algo que dices para escaparte de una fiesta',['Mañana trabajo',34],['Ya es bien tarde',23],['Ya pedí el taxi',16],['Me siento mal',12],['Ahorita vengo',9],['Tengo que sacar al perro',6]]];
 const W=['Metro en hora pico','Neblina','Cabeza olmeca','Paraguas','La Bamba','Danzón','Voladores de Papantla','Pambazo','Mole','Piñata','Reno','Rosca de Reyes','El Grinch','Pastorela','Ponche','Lucha libre','Tamalero','Mariachi','Santa Claus','Recalentado','Nacimiento','Selfie','Karaoke','Muñeco de nieve','Esferas','Abrazo','Tía bailando','Chancla','Boda','Lotería','Uvas de Año Nuevo','Luces enredadas','Pavo','Villancico','Microbús','Aguinaldo','Suéter feo','Reyes Magos','Brindis','Payaso','Zumba','Dentista','Camello','Cohete','Trompo','Telenovela','Perro callejero','Gol','Tacos al pastor','Chismoso','Luna de miel','Globo aerostático','Gimnasio','Temblor','Fotógrafo','Pingüino','Vals','Quinceañera'];
 const C=['Corazón','Noche','Amor','Luna','Campana','Cielo','Bailar','Beso','Ojos','Llorar','Navidad','Mujer','Rey','Agua','Sol','Boca','Camino','Vida','Estrella','Dinero','Fuego','Flor','Mamá','Casa'];
 const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const fresh=()=>({v:4,view:'inicio',sc:[0,0,0],b:0,open:[],x:0,pot:0,paid:-1,turn:0,sg:0,w:shuf(W),c:shuf(C)});
+const fresh=()=>({v:4,q:2,view:'inicio',sc:[0,0,0],b:0,open:[],x:0,pot:0,paid:-1,turn:0,sg:0,w:shuf(W),c:shuf(C)});
 let S=fresh(),mode='',end=0,hits=0,left=0,cur='',lastSec=0,ac,al=[],at=0,turns=0,won=-1;
 const save=()=>{try{localStorage.setItem('noche',JSON.stringify(S))}catch(e){}};
 const beep=(f,d=.15,type='triangle',at=0,vol=.25)=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}};
@@ -205,7 +206,7 @@ $('key').innerHTML=Q.map((q,i)=>`<h3>${i+1}. ${q[0]}</h3><ol>${q.slice(1).map(a=
 for(let i=0;i<7;i++){const a=i*2*Math.PI/7-Math.PI/2+Math.PI/7;for(let k=0;k<5;k++){const r0=66+k*17,w=.36*(1-k/5)*78/r0,w2=.36*(1-(k+1)/5)*78/(r0+17);h+=`<path d="M${p(a-w,r0)}L${p(a-w2,r0+17)}L${p(a+w2,r0+17)}L${p(a+w,r0)}Z" fill="${K[(i+k)%3]}"/>`}
 const e=p(a,151).split(' ');for(let j=-1;j<2;j++)h+=`<path d="M${e.join(' ')}q${j*8} 14 ${j*12} 34" stroke="${K[(j+1+i)%3]}" stroke-width="4" fill="none"/>`}
 for(let k=0;k<5;k++)h+=`<circle cx="200" cy="230" r="${78-k*15}" fill="${K[k%3]}"/>`;h+='<path d="M200 152a78 78 0 0 1 0 156a96 96 0 0 0 0-156" fill="#6f0720" opacity=".28"/>';$('pin').innerHTML=h}
-const boot=d=>{try{const o=d&&d.sc?d:JSON.parse(localStorage.getItem('noche'));if(o&&o.sc&&o.v===4)S={...fresh(),...o}}catch(e){}draw()};
+const boot=d=>{try{const o=d&&d.sc?d:JSON.parse(localStorage.getItem('noche'));if(o&&o.sc&&o.v===4)S={...fresh(),...o,...(o.q===2?{}:{q:2,b:0,open:[],x:0,pot:0,paid:-1})}}catch(e){}draw()};
 window.claude?.hot?.snapshot?.(()=>S);
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
 }
